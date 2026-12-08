@@ -1,0 +1,75 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-015",
+  "summary": "Expose --version flag in glon CLI (#18)",
+  "workstream": "application",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P2",
+    "origin": "health"
+  },
+  "allowedPaths": [
+    "project/ticket-015/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "glon/cli.py",
+    "tests/test_cli_version.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "670a70d54fa993eda6656bf62098185479469814",
+    "targetBranch": "main",
+    "outcome": "Expose --version and -V flags on glon CLI using glon.__version__ without network update side effects, with unit tests.",
+    "nonGoals": [
+      "Modify glon/__init__.py or package metadata",
+      "Add runtime dependencies"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 2,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Handle --version/-V early in glon.cli.main before check_for_updates and wire -V/--version on _build_clone_parser.",
+      "components": [
+        {
+          "name": "glon-cli",
+          "paths": [
+            "glon/cli.py",
+            "tests/test_cli_version.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert commit on ticket/015-expose-version-flag-in-glon-cli-18."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "PYTHONDONTWRITEBYTECODE=1 PYTHONPATH=\"$PWD\" pytest -q",
+          "./project/governance-check.sh"
+        ],
+        "evidence": "pytest and governance checks pass inside ticket-015 worktree."
+      }
+    ]
+  }
+}
