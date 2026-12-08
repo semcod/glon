@@ -1169,11 +1169,19 @@ def _handle_publish(
 
 
 def _build_clone_parser() -> argparse.ArgumentParser:
+    from . import __version__
+
     parser = argparse.ArgumentParser(
         description=(
             "Git Clone utility - Clone repositories to organized directory structure"
         ),
         prog="glon",
+    )
+    parser.add_argument(
+        "-V",
+        "--version",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
     parser.add_argument(
         "url",
@@ -1243,13 +1251,18 @@ def _handle_clone(arguments: Sequence[str]) -> None:
 
 def main(argv: Optional[Sequence[str]] = None) -> None:
     """Dispatch the requested CLI command."""
+    arguments = list(sys.argv[1:] if argv is None else argv)
+    if arguments in (["--version"], ["-V"]):
+        from . import __version__
+
+        print(f"glon {__version__}")
+        return
+
     try:
         from .autoupdate import check_for_updates
         check_for_updates("glon")
     except Exception:
         pass
-
-    arguments = list(sys.argv[1:] if argv is None else argv)
 
     if "open" in arguments:
         _handle_open([argument for argument in arguments if argument != "open"])
