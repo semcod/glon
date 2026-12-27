@@ -1,0 +1,72 @@
+{
+  "schema": "new-project.intent/v3",
+  "ticket": "ticket-017",
+  "summary": "Add canonical wellmanifest_governance.py pytest plugin",
+  "workstream": "governance",
+  "classification": {
+    "kind": "SERVICE",
+    "priority": "P1",
+    "origin": "requested"
+  },
+  "allowedPaths": [
+    "project/ticket-017/**",
+    "TODO.md",
+    "project/TICKETS.md",
+    "wellmanifest_governance.py"
+  ],
+  "forbiddenPaths": [
+    "project/ticket-*/user-*.md"
+  ],
+  "stacks": [],
+  "dependsOn": [],
+  "conflictsWith": [],
+  "integrationTicket": null,
+  "delivery": {
+    "acceptedBaseSha": "45937a4e66d4f69fab8d7aad3f3e9b94fe17decf",
+    "targetBranch": "main",
+    "outcome": "Install the canonical wellmanifest_governance.py pytest plugin from wellmanifest/new-project v0.20.186 so PR #23 can enable addopts = \"-p wellmanifest_governance\".",
+    "nonGoals": [
+      "Change runtime behavior of glon",
+      "Modify pyproject.toml (handled in ticket-014 PR #23)"
+    ],
+    "complexity": "XS",
+    "estimatedMinutes": 5,
+    "budgets": {
+      "maxImplementationFiles": 1,
+      "maxAffectedComponents": 1,
+      "maxPublicInterfaceChanges": 0,
+      "maxRuntimeDependencies": 0
+    },
+    "architecture": {
+      "status": "accepted",
+      "decision": "Install the unmodified template/files/wellmanifest_governance.py from wellmanifest/new-project@d27c2562dc9f0d4caa8c0ce77be9db98658e29ac (sha256 a5898cf803882f6eb507dfa5de968a630f0d300179348af94ed8658a91638350).",
+      "components": [
+        {
+          "name": "governance-pytest-plugin",
+          "paths": [
+            "wellmanifest_governance.py"
+          ]
+        }
+      ],
+      "responsibilityChanges": false,
+      "interfaceChanges": [],
+      "dataChanges": [],
+      "ui": {
+        "impact": "none",
+        "states": [],
+        "evidence": []
+      },
+      "rollback": "Revert the commit removing wellmanifest_governance.py."
+    },
+    "runtimeDependencies": [],
+    "validation": [
+      {
+        "criterion": "AC-01",
+        "commands": [
+          "./project/governance-check.sh --actor ci"
+        ],
+        "evidence": "Canonical wellmanifest_governance.py matches wellmanifest/new-project@d27c2562dc9f0d4caa8c0ce77be9db98658e29ac byte-for-byte."
+      }
+    ]
+  }
+}
