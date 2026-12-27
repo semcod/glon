@@ -14,6 +14,7 @@ SESSION_EXECUTION_AUTHORIZATION: Explicit user request in active session to rele
 
 - [x] AC-01: Bump version to `0.1.31` in `VERSION`, `pyproject.toml`, and `glon/__init__.py`, and close merged `ticket-013`.
 - [x] AC-02: `pytest -q` and `./project/governance-check.sh` pass.
+- [x] AC-03: Declare `[tool.wellmanifest]` (`standard = "0.16.2"`) in `pyproject.toml` and assign standard-managed paths in `.governance/manifest.json` (`governance.ownedPaths`) to prepare `wellmanifest/new-project` `0.20.186` adoption.
 
 ## Participants
 

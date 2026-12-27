@@ -26,7 +26,7 @@
   "conflictsWith": [],
   "integrationTicket": null,
   "delivery": {
-    "acceptedBaseSha": "d961e14cf6cb2697c1b78e8803b2f004269c06a1",
+    "acceptedBaseSha": "292826e03b81ef71b149ccfb6f4643c261a32aeb",
     "targetBranch": "main",
     "outcome": "Release v0.1.31 and publish glon to PyPI via goal.",
     "nonGoals": [
@@ -50,7 +50,8 @@
           "paths": [
             "VERSION",
             "pyproject.toml",
-            "glon/__init__.py"
+            "glon/__init__.py",
+            ".governance/manifest.json"
           ]
         }
       ],
