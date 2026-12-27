@@ -26,7 +26,7 @@
   "conflictsWith": [],
   "integrationTicket": null,
   "delivery": {
-    "acceptedBaseSha": "78ac53071255f892615ef28d3e4de8e3015926b4",
+    "acceptedBaseSha": "2667a47dc05b20a74d4133ba209697176bddc618",
     "targetBranch": "main",
     "outcome": "Release v0.1.31 and publish glon to PyPI via goal.",
     "nonGoals": [
