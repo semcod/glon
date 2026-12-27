@@ -2,7 +2,7 @@
 
 - **ID**: ticket-017
 - **Owner**: agent:antigravity
-- **Status**: IN_PROGRESS
+- **Status**: DONE
 - **Workflow state**: PUBLICATION
 - **Created**: 2026-12-27
 
