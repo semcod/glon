@@ -56,6 +56,7 @@
           "README.md",
           "TODO.md",
           "CHANGELOG.md",
+          "errors/**",
           ".env.example",
           "goal.yaml",
           "project.sh",
