@@ -261,3 +261,12 @@ site/public/artifacts/*.deb
 site/public/artifacts/*.AppImage
 site/public/artifacts/*.msi
 site/public/artifacts/*.exe
+
+# Repository-local worktrees and operational state
+/.worktrees/
+/.subactor/leases/
+/.subactor/sessions/
+/.subactor/recovery/
+/.subactor/receipts/
+/.subactor/cache/
+/.subactor/snapshots/

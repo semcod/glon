@@ -17,6 +17,56 @@
         "version": { "type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$" }
       }
     },
+    "repository": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mode", "componentRoots"],
+      "properties": {
+        "mode": { "enum": ["standalone", "monorepo"] },
+        "componentRoots": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/glob" },
+          "uniqueItems": true
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "mode": { "const": "standalone" } }, "required": ["mode"] },
+          "then": { "properties": { "componentRoots": { "maxItems": 0 } } }
+        },
+        {
+          "if": { "properties": { "mode": { "const": "monorepo" } }, "required": ["mode"] },
+          "then": { "properties": { "componentRoots": { "minItems": 1 } } }
+        }
+      ]
+    },
+    "repositoryPolicy": {
+      "$ref": "#/$defs/repositoryPolicy"
+    },
+    "domainContracts": {
+      "oneOf": [
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode"],
+          "properties": {
+            "mode": { "const": "none" }
+          }
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "commandsAndQueries", "events", "errors", "models"],
+          "properties": {
+            "mode": { "const": "cqrs" },
+            "commandsAndQueries": { "const": "operations/index.json" },
+            "events": { "const": "events/index.json" },
+            "errors": { "const": "error/index.json" },
+            "models": { "const": "operations/index.json#/models" }
+          }
+        }
+      ]
+    },
     "requiredFiles": { "type": "array", "items": { "$ref": "#/$defs/path" }, "uniqueItems": true },
     "governancePaths": { "type": "array", "items": { "$ref": "#/$defs/glob" }, "uniqueItems": true },
     "trustedApprovalSources": {
@@ -46,7 +96,7 @@
         },
         "reviewVerificationMethod": { "const": "github-api-allowlist" },
         "signedAttestationPredicateType": {
-          "const": "https://wellmanifest.dev/attestations/validator/v1"
+          "const": "https://wellmanifest.com/attestations/validator/v1"
         }
       }
     },
@@ -57,8 +107,8 @@
       "properties": {
         "root": { "$ref": "#/$defs/path" },
         "directoryPattern": { "type": "string", "minLength": 1 },
-        "requiredFiles": { "type": "array", "items": { "$ref": "#/$defs/path" }, "uniqueItems": true },
-        "requiredAgentFiles": { "type": "array", "items": { "$ref": "#/$defs/glob" }, "uniqueItems": true },
+        "requiredFiles": { "const": ["README.md", "intent.json"] },
+        "requiredAgentFiles": { "const": [] },
         "activeStatuses": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
         "nonActiveStatuses": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
         "closedStatuses": { "type": "array", "items": { "type": "string" }, "minItems": 1, "uniqueItems": true },
@@ -84,6 +134,17 @@
         "mode": { "const": "workstreams" },
         "maxActiveTicketsPerWorkstream": { "type": "integer", "minimum": 1 },
         "rejectActiveScopeOverlap": { "type": "boolean" },
+        "idleTakeover": {
+          "description": "Idle ticket takeover (new-project.idle-takeover/v1); see error/GOV-IDLE-TAKEOVER.md.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["enabled", "idleMinutes", "leaseMinutes"],
+          "properties": {
+            "enabled": { "type": "boolean" },
+            "idleMinutes": { "type": "integer", "minimum": 5, "maximum": 240 },
+            "leaseMinutes": { "type": "integer", "minimum": 15, "maximum": 480 }
+          }
+        },
         "workstreams": {
           "type": "object",
           "minProperties": 1,
@@ -126,11 +187,11 @@
       ],
       "properties": {
         "requiredForImplementation": { "type": "boolean" },
-        "maxActiveMinutes": { "type": "integer", "minimum": 1, "maximum": 30 },
-        "checkpointMinutes": { "type": "integer", "minimum": 1, "maximum": 29 },
+        "maxActiveMinutes": { "type": "integer", "minimum": 1, "maximum": 240 },
+        "checkpointMinutes": { "type": "integer", "minimum": 1, "maximum": 239 },
         "allowedComplexityClasses": {
           "type": "array",
-          "items": { "enum": ["XS", "S"] },
+          "items": { "enum": ["XS", "S", "M", "L"] },
           "minItems": 1,
           "uniqueItems": true
         },
@@ -138,6 +199,16 @@
         "maxAffectedComponents": { "type": "integer", "minimum": 1 },
         "maxPublicInterfaceChanges": { "type": "integer", "minimum": 0 },
         "maxRuntimeDependencies": { "type": "integer", "minimum": 0 },
+        "profiles": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "XS": { "$ref": "#/$defs/deliveryProfile" },
+            "S": { "$ref": "#/$defs/deliveryProfile" },
+            "M": { "$ref": "#/$defs/deliveryProfile" },
+            "L": { "$ref": "#/$defs/deliveryProfile" }
+          }
+        },
         "targetBranches": {
           "type": "array",
           "items": { "$ref": "#/$defs/branch" },
@@ -164,6 +235,48 @@
     }
   },
   "$defs": {
+    "deliveryProfile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["maxImplementationFiles", "maxAffectedComponents", "maxPublicInterfaceChanges", "maxRuntimeDependencies"],
+      "properties": {
+        "maxImplementationFiles": { "type": "integer", "minimum": 1 },
+        "maxAffectedComponents": { "type": "integer", "minimum": 1 },
+        "maxPublicInterfaceChanges": { "type": "integer", "minimum": 0 },
+        "maxRuntimeDependencies": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "repositoryPolicy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "enforcement", "delivery", "tickets"],
+      "properties": {
+        "profile": { "enum": ["ticket-worktree", "main-only-planfile", "main-only-files", "protected-pr", "local-audit"] },
+        "enforcement": { "enum": ["audit", "enforce"] },
+        "delivery": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["mode", "checkout", "targetBranches"],
+          "properties": {
+            "mode": { "enum": ["ticket-branch", "main-only"] },
+            "checkout": { "enum": ["linked-worktree", "primary"] },
+            "targetBranches": { "type": "array", "items": { "$ref": "#/$defs/branch" }, "minItems": 1, "uniqueItems": true }
+          }
+        },
+        "tickets": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["backend", "idPattern", "referenceRequired"],
+          "properties": {
+            "backend": { "enum": ["files", "sqlite", "planfile"] },
+            "idPattern": { "type": "string", "minLength": 1 },
+            "referenceRequired": { "type": "boolean" },
+            "adapterPath": { "$ref": "#/$defs/path" },
+            "sourcePaths": { "type": "array", "items": { "$ref": "#/$defs/path" }, "minItems": 1, "uniqueItems": true }
+          }
+        }
+      }
+    },
     "path": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:[\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+$" },
     "glob": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?![A-Za-z]:[\\\\/])(?!.*(?:^|[\\\\/])\\.\\.(?:[\\\\/]|$)).+$" },
     "branch": { "type": "string", "minLength": 1, "pattern": "^(?!/)(?!.*(?:\\.\\.|//|@\\{|[~^:?*\\[\\\\])).+$" }
