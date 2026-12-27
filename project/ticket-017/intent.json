@@ -22,7 +22,7 @@
   "conflictsWith": [],
   "integrationTicket": null,
   "delivery": {
-    "acceptedBaseSha": "2667a47dc05b20a74d4133ba209697176bddc618",
+    "acceptedBaseSha": "45937a4e66d4f69fab8d7aad3f3e9b94fe17decf",
     "targetBranch": "main",
     "outcome": "Install the canonical wellmanifest_governance.py pytest plugin from wellmanifest/new-project v0.20.186 so PR #23 can enable addopts = \"-p wellmanifest_governance\".",
     "nonGoals": [
