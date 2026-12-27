@@ -12,7 +12,8 @@
     "project/ticket-017/**",
     "TODO.md",
     "project/TICKETS.md",
-    "wellmanifest_governance.py"
+    "wellmanifest_governance.py",
+    ".gitignore"
   ],
   "forbiddenPaths": [
     "project/ticket-*/user-*.md"
@@ -22,7 +23,7 @@
   "conflictsWith": [],
   "integrationTicket": null,
   "delivery": {
-    "acceptedBaseSha": "45937a4e66d4f69fab8d7aad3f3e9b94fe17decf",
+    "acceptedBaseSha": "55023f0b8a0ce8f3753d23297be413a0e0d6ac88",
     "targetBranch": "main",
     "outcome": "Install the canonical wellmanifest_governance.py pytest plugin from wellmanifest/new-project v0.20.186 so PR #23 can enable addopts = \"-p wellmanifest_governance\".",
     "nonGoals": [
@@ -32,7 +33,7 @@
     "complexity": "XS",
     "estimatedMinutes": 5,
     "budgets": {
-      "maxImplementationFiles": 1,
+      "maxImplementationFiles": 2,
       "maxAffectedComponents": 1,
       "maxPublicInterfaceChanges": 0,
       "maxRuntimeDependencies": 0
@@ -44,7 +45,8 @@
         {
           "name": "governance-pytest-plugin",
           "paths": [
-            "wellmanifest_governance.py"
+            "wellmanifest_governance.py",
+            ".gitignore"
           ]
         }
       ],
