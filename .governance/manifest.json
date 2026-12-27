@@ -39,9 +39,20 @@
       },
       "governance": {
         "ownedPaths": [
+          ".aider.conf.yml",
+          ".cache",
+          ".cursor/rules/**",
+          ".gitattributes",
+          ".githooks/**",
+          ".github/copilot-instructions.md",
+          ".github/workflows/new-project-branch-hygiene.yml",
           ".github/workflows/new-project-governance.yml",
+          ".gitignore",
           ".governance/**",
+          ".subactor/**",
           "AGENTS.md",
+          "CLAUDE.md",
+          "GEMINI.md",
           "README.md",
           "TODO.md",
           "CHANGELOG.md",
@@ -50,7 +61,10 @@
           "project.sh",
           "project.bat",
           "project/**",
-          "scripts/runtime.sh"
+          "scripts/install-agent-hosts.sh",
+          "scripts/runtime.sh",
+          "wellmanifest_governance.py",
+          "worktree-guard.yaml"
         ]
       },
       "infrastructure": {
