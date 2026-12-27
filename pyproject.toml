@@ -76,7 +76,7 @@ testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]
-addopts = ""
+addopts = "-p wellmanifest_governance"
 
 [tool.mypy]
 # Modern mypy releases no longer accept 3.8 as an analysis target. The source
