@@ -1,0 +1,139 @@
+{
+  "schema": "wellmanifest.dockuri/manifest/v1",
+  "app": "semcod-glon",
+  "version": "1.0.0",
+  "repository": "https://github.com/semcod/glon",
+  "authority": "catalog_only_no_execution_grant",
+  "grants_execution_authority": false,
+  "operations": [
+    {
+      "id": "parse_glon_git_url",
+      "uri": "proc://semcod-glon/parse-git-url/v1",
+      "description": "Parse a supported SSH or HTTPS Git URL into owner and repository names.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "glon/cli.py:parse_git_url",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "parse_glon_time_filter",
+      "uri": "proc://semcod-glon/parse-time-filter/v1",
+      "description": "Convert a supported relative-time label into a cutoff timestamp.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "glon/cli.py:parse_time_filter",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "filter_str"
+        ],
+        "properties": {
+          "filter_str": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    {
+      "id": "list_glon_projects",
+      "uri": "proc://semcod-glon/list-projects/v1",
+      "description": "List available local projects under a base path as sorted owner/repo names.",
+      "effects": [
+        "read"
+      ],
+      "runtimeRef": "glon/cli.py:get_all_projects",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "base_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "list_glon_projects_with_time",
+      "uri": "proc://semcod-glon/list-projects-with-time/v1",
+      "description": "List local project directories and their modification timestamps under a base path.",
+      "effects": [
+        "read"
+      ],
+      "runtimeRef": "glon/cli.py:get_all_projects_with_time",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "base_path": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    {
+      "id": "measure_glon_object_size",
+      "uri": "proc://semcod-glon/measure-object-size/v1",
+      "description": "Return the shallow size in bytes of a Python object, or zero if unavailable.",
+      "effects": [
+        "pure"
+      ],
+      "runtimeRef": "glon/utils.py:get_object_size",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "obj"
+        ],
+        "properties": {
+          "obj": {}
+        }
+      }
+    },
+    {
+      "id": "find_glon_object_cycles",
+      "uri": "proc://semcod-glon/find-object-cycles/v1",
+      "description": "Find reference cycles reachable from a Python object within a bounded depth.",
+      "effects": [
+        "read"
+      ],
+      "runtimeRef": "glon/utils.py:find_object_cycles",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "obj"
+        ],
+        "properties": {
+          "obj": {},
+          "max_depth": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 32
+          }
+        }
+      }
+    }
+  ]
+}
