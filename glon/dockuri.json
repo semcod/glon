@@ -26,6 +26,22 @@
             "minLength": 1
           }
         }
+      },
+      "outputSchema": {
+        "anyOf": [
+          {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 2,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          {
+            "type": "null"
+          }
+        ]
       }
     },
     {
@@ -48,6 +64,13 @@
             "minLength": 1
           }
         }
+      },
+      "outputSchema": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "format": "date-time"
       }
     },
     {
@@ -68,6 +91,13 @@
               "null"
             ]
           }
+        }
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -90,6 +120,42 @@
             ]
           }
         }
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "name",
+            "path",
+            "mtime",
+            "owner",
+            "repo"
+          ],
+          "properties": {
+            "name": {
+              "type": "string",
+              "minLength": 1
+            },
+            "path": {
+              "type": "string",
+              "minLength": 1
+            },
+            "mtime": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "owner": {
+              "type": "string",
+              "minLength": 1
+            },
+            "repo": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        }
       }
     },
     {
@@ -109,6 +175,10 @@
         "properties": {
           "obj": {}
         }
+      },
+      "outputSchema": {
+        "type": "integer",
+        "minimum": 0
       }
     },
     {
@@ -131,6 +201,21 @@
             "type": "integer",
             "minimum": 1,
             "maximum": 32
+          }
+        }
+      },
+      "outputSchema": {
+        "type": "array",
+        "items": {
+          "type": "array",
+          "items": {
+            "type": [
+              "string",
+              "integer",
+              "number",
+              "boolean",
+              "null"
+            ]
           }
         }
       }
